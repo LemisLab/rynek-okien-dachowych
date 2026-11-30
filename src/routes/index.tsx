@@ -82,7 +82,7 @@ function Index() {
                     Kompletne systemy od FAKRO, RoofLITE oraz Dobroplast. Certyfikowana logistyka paletowa gwarantująca bezpieczny transport. Ponad 15 lat na rynku.
                 </p>
                 <div className="flex space-x-4">
-                    <Link to="/okna-dachowe" className="bg-sky-600 text-white px-8 py-4 rounded-xl text-lg font-bold shadow-[0_0_15px_rgba(2,132,199,0.4)] hover:bg-sky-500 transition-all duration-300 transform hover:-translate-y-1">
+                    <Link to="/okna-dachowe" className="bg-sky-600 text-white px-8 py-4 rounded-xl text-lg font-bold shadow-glow hover:bg-sky-500 transition-all duration-300 transform hover:-translate-y-1">
                         Sprawdź Ofertę
                     </Link>
                 </div>
