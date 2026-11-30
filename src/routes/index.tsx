@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { useCart } from "@/lib/cart";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -15,7 +18,24 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+const BESTSELLER_SIZES = [
+  { label: "78 x 118 cm", extra: 0 },
+  { label: "78 x 140 cm", extra: 150 },
+  { label: "114 x 118 cm", extra: 320 },
+];
+
 function Index() {
+  const { add: addItem } = useCart();
+  const [size, setSize] = useState(0);
+  const add = (item: { id: string; name: string; price: number }) => {
+    addItem(item);
+    toast.success("Dodano do koszyka", { description: item.name });
+  };
+  const addBestseller = () => {
+    const opt = BESTSELLER_SIZES[size] ?? BESTSELLER_SIZES[0]!;
+    add({ id: `fakro-ftp-v-${opt.label}`, name: `Okno Obrotowe FAKRO FTP-V U3 (Drewno) ${opt.label}`, price: 1499 + opt.extra });
+  };
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -36,47 +56,11 @@ function Index() {
   }, []);
 
   return (
-    <div className="bg-gray-50 text-gray-800 antialiased overflow-x-hidden font-sans">
+    <div>
 
 
     
-    <div className="bg-linear-to-r from-slate-900 via-slate-800 to-slate-900 text-white text-xs font-semibold py-2.5 px-6 flex flex-col md:flex-row justify-between items-center tracking-wide">
-        <div className="mb-2 md:mb-0 flex items-center space-x-4">
-            <span className="flex items-center"><svg className="w-4 h-4 mr-1 text-sky-400" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg> +48 123 456 789</span>
-            <span className="hidden md:inline text-slate-500">|</span>
-            <span className="flex items-center"><svg className="w-4 h-4 mr-1 text-sky-400" fill="currentColor" viewBox="0 0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" /><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" /></svg> sklep@rynekokien.pl</span>
-        </div>
-        <div className="flex space-x-6">
-            <span className="flex items-center text-emerald-400"><svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" /></svg> Bezpieczna dostawa paletowa</span>
-            <span className="flex items-center text-amber-400"><svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" /></svg> Do 10 lat gwarancji</span>
-        </div>
-    </div>
 
-    
-    <nav className="glass shadow-xs px-6 py-4 sticky top-0 z-50 flex justify-between items-center transition-all duration-300">
-        
-        <div className="flex items-center space-x-2 cursor-pointer group">
-            <div className="bg-sky-600 p-2 rounded-lg group-hover:bg-sky-700 transition-colors">
-                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
-            </div>
-            <div className="text-2xl font-black text-slate-900 tracking-tight">Rynek<span className="text-sky-600">Okien</span></div>
-        </div>
-
-        <ul className="hidden md:flex space-x-8 font-semibold text-slate-700 text-sm uppercase tracking-wider items-center">
-            <li className="nav-link cursor-pointer">Okna Dachowe</li>
-            <li className="nav-link cursor-pointer">Akcesoria</li>
-            <li className="nav-link cursor-pointer">Wyłazy Dachowe</li>
-            
-            <li className="cursor-pointer bg-sky-50 text-sky-700 px-4 py-2 rounded-full border border-sky-200 hover:bg-sky-100 transition-all flex items-center">
-                <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" /></svg> Dobierz Rozmiar
-            </li>
-        </ul>
-        
-        <button className="bg-slate-900 text-white px-6 py-2.5 rounded-lg shadow-lg hover:bg-sky-600 hover:-translate-y-0.5 transition-all duration-300 font-bold flex items-center">
-            <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-            Koszyk (0)
-        </button>
-    </nav>
 
     
     <header className="relative bg-slate-900 overflow-hidden h-[600px] flex items-center">
@@ -98,9 +82,9 @@ function Index() {
                     Kompletne systemy od FAKRO, RoofLITE oraz Dobroplast. Certyfikowana logistyka paletowa gwarantująca bezpieczny transport. Ponad 15 lat na rynku.
                 </p>
                 <div className="flex space-x-4">
-                    <button className="bg-sky-600 text-white px-8 py-4 rounded-xl text-lg font-bold shadow-[0_0_15px_rgba(2,132,199,0.4)] hover:bg-sky-500 transition-all duration-300 transform hover:-translate-y-1">
+                    <Link to="/okna-dachowe" className="bg-sky-600 text-white px-8 py-4 rounded-xl text-lg font-bold shadow-[0_0_15px_rgba(2,132,199,0.4)] hover:bg-sky-500 transition-all duration-300 transform hover:-translate-y-1">
                         Sprawdź Ofertę
-                    </button>
+                    </Link>
                 </div>
             </div>
             
@@ -155,7 +139,7 @@ function Index() {
           <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-2">Okna Dachowe</h2>
           <p className="text-slate-500">Najczęściej wybierane modele z kołnierzem </p>
       </div>
-      <a href="#" className="text-sky-600 font-bold hover:underline text-sm">Zobacz wszystkie produkty →</a>
+      <Link to="/okna-dachowe" className="text-sky-600 font-bold hover:underline text-sm">Zobacz wszystkie produkty →</Link>
   </div>
 
   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7">
@@ -179,7 +163,7 @@ function Index() {
                   <div>
                       <span className="text-xl font-black text-sky-700">1 500 zł</span>
                   </div>
-                  <button className="bg-slate-900 text-white p-2.5 rounded-lg hover:bg-sky-600 transition-colors">
+                  <button aria-label="Dodaj do koszyka: Okno ROOFLITE TRIO PCV 3-szybowe + Kołnierz" onClick={() => add({ id: "rooflite-trio-pcv", name: "Okno ROOFLITE TRIO PCV 3-szybowe + Kołnierz", price: 1500 })} className="bg-slate-900 text-white p-2.5 rounded-lg hover:bg-sky-600 transition-colors">
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
                   </button>
               </div>
@@ -204,7 +188,7 @@ function Index() {
                   <div>
                       <span className="text-xl font-black text-sky-700">950 zł</span>
                   </div>
-                  <button className="bg-slate-900 text-white p-2.5 rounded-lg hover:bg-sky-600 transition-colors">
+                  <button aria-label="Dodaj do koszyka: Okno OPTILIGHT + Kołnierz" onClick={() => add({ id: "optilight", name: "Okno OPTILIGHT + Kołnierz", price: 950 })} className="bg-slate-900 text-white p-2.5 rounded-lg hover:bg-sky-600 transition-colors">
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
                   </button>
               </div>
@@ -230,7 +214,7 @@ function Index() {
                   <div>
                       <span className="text-xl font-black text-sky-700">1 250 zł</span>
                   </div>
-                  <button className="bg-slate-900 text-white p-2.5 rounded-lg hover:bg-sky-600 transition-colors">
+                  <button aria-label="Dodaj do koszyka: Okno ROOFLITE TRIO 3-szybowe + Kołnierz" onClick={() => add({ id: "rooflite-trio", name: "Okno ROOFLITE TRIO 3-szybowe + Kołnierz", price: 1250 })} className="bg-slate-900 text-white p-2.5 rounded-lg hover:bg-sky-600 transition-colors">
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
                   </button>
               </div>
@@ -288,24 +272,24 @@ function Index() {
                     <div className="flex justify-between items-center mb-1">
                         <label className="font-bold text-slate-700">Wybierz wymiar (szer. x wys.):</label>
                         
-                        <span className="text-sky-600 text-sm font-bold flex items-center cursor-pointer hover:underline">
+                        <Link to="/dobierz-rozmiar" className="text-sky-600 text-sm font-bold flex items-center cursor-pointer hover:underline">
                             <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> Jak sprawdzić rozmiar?
-                        </span>
+                        </Link>
                     </div>
                     
                     <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
                         <div className="relative grow">
-                            <select className="w-full appearance-none border-2 border-slate-200 rounded-xl px-5 py-4 bg-white text-slate-800 font-bold focus:outline-hidden focus:border-sky-500 focus:ring-4 focus:ring-sky-500/20 transition-all cursor-pointer">
-                                <option>78 x 118 cm</option>
-                                <option>78 x 140 cm (+ 150,00 zł)</option>
-                                <option>114 x 118 cm (+ 320,00 zł)</option>
+                            <select aria-label="Wymiar okna" value={size} onChange={(e) => setSize(Number(e.target.value))} className="w-full appearance-none border-2 border-slate-200 rounded-xl px-5 py-4 bg-white text-slate-800 font-bold focus:outline-hidden focus:border-sky-500 focus:ring-4 focus:ring-sky-500/20 transition-all cursor-pointer">
+                                <option value={0}>78 x 118 cm</option>
+                                <option value={1}>78 x 140 cm (+ 150,00 zł)</option>
+                                <option value={2}>114 x 118 cm (+ 320,00 zł)</option>
                             </select>
                             <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
                                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>
                             </div>
                         </div>
                         
-                        <button className="bg-slate-900 text-white px-8 py-4 rounded-xl font-black text-lg shadow-lg shadow-slate-900/30 hover:bg-sky-600 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center sm:w-auto w-full group">
+                        <button onClick={addBestseller} className="bg-slate-900 text-white px-8 py-4 rounded-xl font-black text-lg shadow-lg shadow-slate-900/30 hover:bg-sky-600 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center sm:w-auto w-full group">
                             <svg className="w-6 h-6 mr-2 transform group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
                             Do koszyka
                         </button>
@@ -316,45 +300,7 @@ function Index() {
     </section>
 
     
-    <footer className="bg-slate-950 text-slate-400 py-16 border-t border-slate-900">
-        <div className="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-12 gap-12">
-            
-            <div className="md:col-span-4">
-                <div className="text-2xl font-black text-white tracking-tight mb-6 flex items-center">
-                    Rynek<span className="text-sky-500">Okien</span>
-                </div>
-                <p className="text-sm leading-relaxed mb-6">Specjalistyczny sklep internetowy z oknami dachowymi. Zapewniamy fachowe doradztwo techniczne i bezpieczną logistykę na terenie całej Polski.</p>
-            </div>
-            
-            
-            <div className="md:col-span-3 md:col-start-6">
-                <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-6">Obsługa Klienta</h4>
-                <ul className="space-y-3 text-sm">
-                    <li><a href="#" className="hover:text-sky-400 transition-colors flex items-center">➔ Kontakt i Infolinia</a></li>
-                    <li><a href="#" className="hover:text-sky-400 transition-colors flex items-center">➔ Jak dobrać roletę / okno?</a></li>
-                    <li><a href="#" className="hover:text-sky-400 transition-colors flex items-center">➔ Cennik i czas dostawy</a></li>
-                    <li><a href="#" className="hover:text-sky-400 transition-colors flex items-center">➔ Zgłoszenie uszkodzenia u kuriera</a></li>
-                </ul>
-            </div>
 
-            
-            <div className="md:col-span-4">
-                <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-6">Bezpieczne Płatności</h4>
-                
-                <div className="flex space-x-3 mb-6">
-                    <div className="bg-white/10 px-3 py-1.5 rounded-sm text-xs font-bold text-white">BLIK</div>
-                    <div className="bg-white/10 px-3 py-1.5 rounded-sm text-xs font-bold text-white">Przelewy24</div>
-                    <div className="bg-white/10 px-3 py-1.5 rounded-sm text-xs font-bold text-white">PayU</div>
-                    <div className="bg-white/10 px-3 py-1.5 rounded-sm text-xs font-bold text-white">Raty</div>
-                </div>
-                <ul className="flex space-x-4 text-xs">
-                    <li><a href="#" className="hover:text-white transition-colors">Regulamin sklepu</a></li>
-                    <li><a href="#" className="hover:text-white transition-colors">Polityka Prywatności</a></li>
-                    <li><a href="#" className="hover:text-white transition-colors">Prawo odstąpienia</a></li>
-                </ul>
-            </div>
-        </div>
-    </footer>
 
     
     

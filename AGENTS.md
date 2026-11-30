@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Cart state lives in src/lib/cart.tsx (React context + localStorage), pure rules in src/lib/cart-logic.ts with tests; no backend needed until checkout.
+- Shared header/footer render in __root.tsx around <Outlet /> so every page has them.

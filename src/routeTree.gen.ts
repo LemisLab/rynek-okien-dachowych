@@ -10,33 +10,180 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AkcesoriaRouteImport } from './routes/akcesoria'
+import { Route as DobierzRozmiarRouteImport } from './routes/dobierz-rozmiar'
+import { Route as DostawaRouteImport } from './routes/dostawa'
+import { Route as KontaktRouteImport } from './routes/kontakt'
+import { Route as KoszykRouteImport } from './routes/koszyk'
+import { Route as OdstapienieRouteImport } from './routes/odstapienie'
+import { Route as OknaDachoweRouteImport } from './routes/okna-dachowe'
+import { Route as PolitykaPrywatnosciRouteImport } from './routes/polityka-prywatnosci'
+import { Route as RegulaminRouteImport } from './routes/regulamin'
+import { Route as ReklamacjeRouteImport } from './routes/reklamacje'
+import { Route as WylazyDachoweRouteImport } from './routes/wylazy-dachowe'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AkcesoriaRoute = AkcesoriaRouteImport.update({
+  id: '/akcesoria',
+  path: '/akcesoria',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DobierzRozmiarRoute = DobierzRozmiarRouteImport.update({
+  id: '/dobierz-rozmiar',
+  path: '/dobierz-rozmiar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DostawaRoute = DostawaRouteImport.update({
+  id: '/dostawa',
+  path: '/dostawa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KontaktRoute = KontaktRouteImport.update({
+  id: '/kontakt',
+  path: '/kontakt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KoszykRoute = KoszykRouteImport.update({
+  id: '/koszyk',
+  path: '/koszyk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OdstapienieRoute = OdstapienieRouteImport.update({
+  id: '/odstapienie',
+  path: '/odstapienie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OknaDachoweRoute = OknaDachoweRouteImport.update({
+  id: '/okna-dachowe',
+  path: '/okna-dachowe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PolitykaPrywatnosciRoute = PolitykaPrywatnosciRouteImport.update({
+  id: '/polityka-prywatnosci',
+  path: '/polityka-prywatnosci',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegulaminRoute = RegulaminRouteImport.update({
+  id: '/regulamin',
+  path: '/regulamin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReklamacjeRoute = ReklamacjeRouteImport.update({
+  id: '/reklamacje',
+  path: '/reklamacje',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WylazyDachoweRoute = WylazyDachoweRouteImport.update({
+  id: '/wylazy-dachowe',
+  path: '/wylazy-dachowe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/akcesoria': typeof AkcesoriaRoute
+  '/dobierz-rozmiar': typeof DobierzRozmiarRoute
+  '/dostawa': typeof DostawaRoute
+  '/kontakt': typeof KontaktRoute
+  '/koszyk': typeof KoszykRoute
+  '/odstapienie': typeof OdstapienieRoute
+  '/okna-dachowe': typeof OknaDachoweRoute
+  '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
+  '/regulamin': typeof RegulaminRoute
+  '/reklamacje': typeof ReklamacjeRoute
+  '/wylazy-dachowe': typeof WylazyDachoweRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/akcesoria': typeof AkcesoriaRoute
+  '/dobierz-rozmiar': typeof DobierzRozmiarRoute
+  '/dostawa': typeof DostawaRoute
+  '/kontakt': typeof KontaktRoute
+  '/koszyk': typeof KoszykRoute
+  '/odstapienie': typeof OdstapienieRoute
+  '/okna-dachowe': typeof OknaDachoweRoute
+  '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
+  '/regulamin': typeof RegulaminRoute
+  '/reklamacje': typeof ReklamacjeRoute
+  '/wylazy-dachowe': typeof WylazyDachoweRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/akcesoria': typeof AkcesoriaRoute
+  '/dobierz-rozmiar': typeof DobierzRozmiarRoute
+  '/dostawa': typeof DostawaRoute
+  '/kontakt': typeof KontaktRoute
+  '/koszyk': typeof KoszykRoute
+  '/odstapienie': typeof OdstapienieRoute
+  '/okna-dachowe': typeof OknaDachoweRoute
+  '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
+  '/regulamin': typeof RegulaminRoute
+  '/reklamacje': typeof ReklamacjeRoute
+  '/wylazy-dachowe': typeof WylazyDachoweRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/akcesoria'
+    | '/dobierz-rozmiar'
+    | '/dostawa'
+    | '/kontakt'
+    | '/koszyk'
+    | '/odstapienie'
+    | '/okna-dachowe'
+    | '/polityka-prywatnosci'
+    | '/regulamin'
+    | '/reklamacje'
+    | '/wylazy-dachowe'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/akcesoria'
+    | '/dobierz-rozmiar'
+    | '/dostawa'
+    | '/kontakt'
+    | '/koszyk'
+    | '/odstapienie'
+    | '/okna-dachowe'
+    | '/polityka-prywatnosci'
+    | '/regulamin'
+    | '/reklamacje'
+    | '/wylazy-dachowe'
+  id:
+    | '__root__'
+    | '/'
+    | '/akcesoria'
+    | '/dobierz-rozmiar'
+    | '/dostawa'
+    | '/kontakt'
+    | '/koszyk'
+    | '/odstapienie'
+    | '/okna-dachowe'
+    | '/polityka-prywatnosci'
+    | '/regulamin'
+    | '/reklamacje'
+    | '/wylazy-dachowe'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AkcesoriaRoute: typeof AkcesoriaRoute
+  DobierzRozmiarRoute: typeof DobierzRozmiarRoute
+  DostawaRoute: typeof DostawaRoute
+  KontaktRoute: typeof KontaktRoute
+  KoszykRoute: typeof KoszykRoute
+  OdstapienieRoute: typeof OdstapienieRoute
+  OknaDachoweRoute: typeof OknaDachoweRoute
+  PolitykaPrywatnosciRoute: typeof PolitykaPrywatnosciRoute
+  RegulaminRoute: typeof RegulaminRoute
+  ReklamacjeRoute: typeof ReklamacjeRoute
+  WylazyDachoweRoute: typeof WylazyDachoweRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +195,99 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/akcesoria': {
+      id: '/akcesoria'
+      path: '/akcesoria'
+      fullPath: '/akcesoria'
+      preLoaderRoute: typeof AkcesoriaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dobierz-rozmiar': {
+      id: '/dobierz-rozmiar'
+      path: '/dobierz-rozmiar'
+      fullPath: '/dobierz-rozmiar'
+      preLoaderRoute: typeof DobierzRozmiarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dostawa': {
+      id: '/dostawa'
+      path: '/dostawa'
+      fullPath: '/dostawa'
+      preLoaderRoute: typeof DostawaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kontakt': {
+      id: '/kontakt'
+      path: '/kontakt'
+      fullPath: '/kontakt'
+      preLoaderRoute: typeof KontaktRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/koszyk': {
+      id: '/koszyk'
+      path: '/koszyk'
+      fullPath: '/koszyk'
+      preLoaderRoute: typeof KoszykRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/odstapienie': {
+      id: '/odstapienie'
+      path: '/odstapienie'
+      fullPath: '/odstapienie'
+      preLoaderRoute: typeof OdstapienieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/okna-dachowe': {
+      id: '/okna-dachowe'
+      path: '/okna-dachowe'
+      fullPath: '/okna-dachowe'
+      preLoaderRoute: typeof OknaDachoweRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/polityka-prywatnosci': {
+      id: '/polityka-prywatnosci'
+      path: '/polityka-prywatnosci'
+      fullPath: '/polityka-prywatnosci'
+      preLoaderRoute: typeof PolitykaPrywatnosciRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/regulamin': {
+      id: '/regulamin'
+      path: '/regulamin'
+      fullPath: '/regulamin'
+      preLoaderRoute: typeof RegulaminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reklamacje': {
+      id: '/reklamacje'
+      path: '/reklamacje'
+      fullPath: '/reklamacje'
+      preLoaderRoute: typeof ReklamacjeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wylazy-dachowe': {
+      id: '/wylazy-dachowe'
+      path: '/wylazy-dachowe'
+      fullPath: '/wylazy-dachowe'
+      preLoaderRoute: typeof WylazyDachoweRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AkcesoriaRoute: AkcesoriaRoute,
+  DobierzRozmiarRoute: DobierzRozmiarRoute,
+  DostawaRoute: DostawaRoute,
+  KontaktRoute: KontaktRoute,
+  KoszykRoute: KoszykRoute,
+  OdstapienieRoute: OdstapienieRoute,
+  OknaDachoweRoute: OknaDachoweRoute,
+  PolitykaPrywatnosciRoute: PolitykaPrywatnosciRoute,
+  RegulaminRoute: RegulaminRoute,
+  ReklamacjeRoute: ReklamacjeRoute,
+  WylazyDachoweRoute: WylazyDachoweRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
